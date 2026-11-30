@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "pickuptoast",
+    "name": "Pickup Toast",
+    "description": "Client-only: shows a small card near the hotbar whenever an item is added to your inventory.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": [""],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]

@@ -1,6 +1,5 @@
 package com.example.pickuptoast.client;
 
-import com.example.pickuptoast.PickupToastMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -55,13 +54,10 @@ public class InventoryWatcher {
             return;
         }
 
-        boolean guiOpen = mc.currentScreen != null;
-        boolean suppress = guiOpen && PickupToastMod.config != null && PickupToastMod.config.hideInGui;
-
         for (Map.Entry<String, Integer> entry : current.entrySet()) {
             Integer before = previous.get(entry.getKey());
             int delta = entry.getValue() - (before == null ? 0 : before);
-            if (delta > 0 && !suppress) {
+            if (delta > 0) {
                 ToastManager.add(samples.get(entry.getKey()), delta);
             }
         }

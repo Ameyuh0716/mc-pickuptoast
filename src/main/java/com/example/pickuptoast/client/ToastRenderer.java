@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
+import net.minecraftforge.client.event.GuiScreenEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import org.lwjgl.opengl.GL11;
@@ -26,14 +27,25 @@ public class ToastRenderer {
         if (event.getType() != RenderGameOverlayEvent.ElementType.HOTBAR) {
             return;
         }
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.currentScreen != null) {
+            return; // 打开 GUI 时改由 DrawScreenEvent 绘制，保证卡片显示在界面之上
+        }
+        renderToasts(mc, event.getResolution(), false);
+    }
 
+    @SubscribeEvent
+    public void onGuiDraw(GuiScreenEvent.DrawScreenEvent.Post event) {
+        if (event.getGui() instanceof GuiPickupToastConfig) {
+            return; // 配置界面自身绘制预览卡片，避免重叠
+        }
+        Minecraft mc = Minecraft.getMinecraft();
+        renderToasts(mc, new ScaledResolution(mc), true);
+    }
+
+    private void renderToasts(Minecraft mc, ScaledResolution res, boolean guiMode) {
         ModConfig cfg = PickupToastMod.config;
         if (cfg == null || !cfg.enabled) {
-            return;
-        }
-
-        Minecraft mc = Minecraft.getMinecraft();
-        if (cfg.hideInGui && mc.currentScreen != null) {
             return;
         }
 
@@ -48,7 +60,6 @@ public class ToastRenderer {
             return;
         }
 
-        ScaledResolution res = event.getResolution();
         int x = res.getScaledWidth() / 2 + 91 + cfg.offsetX;
         int bottom = res.getScaledHeight() - 22 - cfg.offsetY;
 
@@ -124,7 +135,11 @@ public class ToastRenderer {
         }
 
         GlStateManager.color(1f, 1f, 1f, 1f);
-        GlStateManager.enableDepth();
+        if (guiMode) {
+            GlStateManager.disableDepth();
+        } else {
+            GlStateManager.enableDepth();
+        }
         GlStateManager.disableBlend();
         GlStateManager.popMatrix();
     }

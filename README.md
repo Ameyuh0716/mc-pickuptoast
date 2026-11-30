@@ -8,11 +8,12 @@ Minecraft 1.12.2 Forge 客户端 Mod：拾取或收到物品时，在热键栏�
 - 卡片显示物品图标、数量和名称，名称过长自动按字体宽度截断为 `...`。
 - 新卡片沉底，旧卡片独立计时：停留 3 秒后淡出；超过上限时最旧的提前退场。
 - 支持稀有度色条、滑入/淡出/上移补位动画，参数全部可配置。
+- 打开箱子、工作台等任意 GUI 时卡片仍会显示，并绘制在界面之上，不会漏掉服务器塞的物品。
 - 按 `P` 打开中文配置界面：开关掉落提示、拖动卡片改位置、拖边缘改宽高。
 
 ## 使用
 
-1. 从 Releases 下载 `pickuptoast-1.0.0.jar`，放进游戏目录的 `mods` 文件夹。
+1. 从 Releases 下载 `pickuptoast-1.1.0.jar`，放进游戏目录的 `mods` 文件夹。
 2. 进游戏按 `P` 打开配置界面（键位可在「选项 → 控制 → Pickup Toast」中修改）。
 3. 也可编辑 `config/pickuptoast.cfg` 调整停留时长、淡出时长、最大卡片数等。
 
@@ -24,7 +25,7 @@ Minecraft 1.12.2 Forge 客户端 Mod：拾取或收到物品时，在热键栏�
 gradle build
 ```
 
-产物位于 `build/libs/pickuptoast-1.0.0.jar`。
+产物位于 `build/libs/pickuptoast-1.1.0.jar`。
 
 ## 配置项
 
@@ -41,4 +42,3 @@ gradle build
 | `offsetX` | `28` | 相对热键栏右边界的水平偏移 |
 | `offsetY` | `6` | 相对热键栏上沿的垂直偏移 |
 | `rarityBar` | `true` | 是否显示稀有度色条 |
-| `hideInGui` | `true` | 打开 GUI 时隐藏卡片 |

@@ -18,7 +18,6 @@ public class ModConfig {
     public int offsetX = 28;
     public int offsetY = 6;
     public boolean rarityBar = true;
-    public boolean hideInGui = true;
 
     private final Configuration config;
 
@@ -50,8 +49,6 @@ public class ModConfig {
                 "Vertical gap between the newest card and the hotbar, in scaled pixels.");
         rarityBar = config.getBoolean("rarityBar", CATEGORY, true,
                 "Show the 2px rarity-coloured bar on the left of each card.");
-        hideInGui = config.getBoolean("hideInGui", CATEGORY, true,
-                "Hide the cards while a GUI screen is open.");
 
         if (config.hasChanged()) {
             config.save();

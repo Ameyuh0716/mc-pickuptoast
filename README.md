@@ -22,7 +22,7 @@ A client-side Minecraft 1.12.2 Forge mod that shows pickup notifications as card
 
 1. 从 Releases 下载 `PickupToast-1.1.0.jar`，放进游戏目录的 `mods` 文件夹。
    Download `PickupToast-1.1.0.jar` from Releases and put it in the `mods` folder.
-   （本地构建产物叫 `[拾取提示]PickupToast-1.1.0.jar`，两个名字都能用 / the local build is named `[拾取提示]PickupToast-1.1.0.jar`, both work）
+   （本地构建产物叫 `[雨模组][拾取提示]PickupToast-1.1.0.jar`，两个名字都能用 / the local build is named `[雨模组][拾取提示]PickupToast-1.1.0.jar`, both work）
 2. 进游戏按 `P` 打开配置界面（键位可在「选项 → 控制 → Pickup Toast」中修改）。
    In game, press `P` to open the config screen (rebind under Options → Controls → Pickup Toast).
 3. 也可编辑 `config/pickuptoast.cfg` 调整停留时长、淡出时长、最大卡片数等。
@@ -37,8 +37,8 @@ Requires Java 8 and Gradle 4.9:
 gradle build
 ```
 
-产物位于 `build/libs/[拾取提示]PickupToast-1.1.0.jar`。
-The output is `build/libs/[拾取提示]PickupToast-1.1.0.jar`.
+产物位于 `build/libs/[雨模组][拾取提示]PickupToast-1.1.0.jar`。
+The output is `build/libs/[雨模组][拾取提示]PickupToast-1.1.0.jar`.
 
 ## 配置项 / Configuration
 
